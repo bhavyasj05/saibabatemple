@@ -6,20 +6,26 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test tests/schema.test.mjs",
+    "test:smoke": "node tests/http-smoke.mjs"
   },
   "dependencies": {
+    "firebase": "^13.5.1",
+    "firebase-admin": "^14.7.0",
+    "lucide-react": "^0.577.0",
     "next": "16.5.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "lucide-react": "^0.577.0"
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "typescript": "^5.9.0",
     "tailwindcss": "^4.1.0",
-    "@tailwindcss/postcss": "^4.1.0"
+    "typescript": "^5.9.0"
   }
 }

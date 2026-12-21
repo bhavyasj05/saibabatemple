@@ -1,14 +1,5 @@
-export type Timing = { name: string; time: string; note: string };
-export type Event = { name: string; detail: string; category: string };
-export type TempleContent = {
-  announcement: string;
-  about: string;
-  timings: Timing[];
-  events: Event[];
-  address: string;
-  phone: string;
-  email: string;
-};
+import type { TempleContent } from "./schema";
+export type {TempleContent, Timing, Event, ContentResponse, AdministratorRole} from "./schema";
 
 export const defaultContent: TempleContent = {
   announcement: "Om Sai Ram! Welcome to our temple website.",
@@ -25,19 +16,23 @@ export const defaultContent: TempleContent = {
     { name: "Guru Purnima", detail: "Come together in devotion and honour the Guru.", category: "Festival" },
     { name: "Annadan Seva", detail: "Share the spirit of service through community meals.", category: "Community service" }
   ],
-  address: "Official temple address to be confirmed",
-  phone: "Contact number to be confirmed",
-  email: "Official email to be confirmed"
+  sevas: [
+    {name:"Aarti & Pooja", description:"Offer prayers and experience the peace of daily rituals."},
+    {name:"Abhisheka Seva",description:"Take part in traditional offerings and sacred worship."},
+    {name:"Annadan Seva",description:"Support the tradition of sharing food with the community."},
+    {name:"Volunteer Seva",description:"Serve the temple and fellow devotees with compassion."}
+  ],
+  facilities: [
+    {name:"Senior citizen assistance",description:"Learn about accessible visitor support and assistance."},
+    {name:"Drinking water",description:"Visitor amenities and essential facilities."},
+    {name:"Devotee information",description:"Guidance for a smooth and peaceful temple visit."}
+  ],
+  projects: [],
+  gallery: [],
+  address: "",
+  phone: "",
+  email: "",
+  mapUrl:"",
+  donationDescription: "Your support helps sustain the temple, spiritual activities and community service. Choose a donation purpose and contribute with a generous heart.",
+  donationPurposes: ["Temple maintenance","Annadan seva","Religious activities","General donation"]
 };
-
-const key = "shiva-sai-temple-content-v1";
-export function getContent(): TempleContent {
-  if(typeof window === "undefined") return defaultContent;
-  try {
-    const saved = localStorage.getItem(key);
-    return saved ? {...defaultContent, ...JSON.parse(saved)} : defaultContent;
-  } catch { return defaultContent; }
-}
-export function saveContent(content: TempleContent) {
-  localStorage.setItem(key, JSON.stringify(content));
-}
